@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cpc-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCpc",
+  "ontologySha256": "0516c76942af6ac7a4a8f6a292b6696e7e6a206742fa14ad952eaaa60b3e49f7",
+  "ontologyMetadataSha256": "d18134598c9cb6a8d8f0941e6bbbc6560c4d0a8fec40a675e11104e7bfd34a3c",
+  "sdkTreeSha256": "0129ae4b04525451d09a3a671308ff3e7736f87be04e958678232589c9f70aed",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "ce948a73fcbb66c6c6e316a9150a511a1c12fc8e6bde4be10231a433e845f42d"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "5e36dfac5b21f3b8cc3069326d596f8b0eaf412091a1175d82585caf2a89b2e1"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "ef082f34b92d4f8a8ac0e5cf153000749ab661424f5c3f4f5bb26ee5f1f7dba3"
+    },
+    {
+      "path": "sdk/ontology/actions/deprecateCpcSubclass.ts",
+      "sha256": "4919e11e3190abe68dec9246ad0c6e596ba143aa822b7698cb3175907b54efca"
+    },
+    {
+      "path": "sdk/ontology/actions/linkIscicConcordance.ts",
+      "sha256": "fcf1d4890d280d3d2da32e83133bae2eb1e0a4bcb2f608c6b96295c3cb38e247"
+    },
+    {
+      "path": "sdk/ontology/actions/promoteCpcDivision.ts",
+      "sha256": "030a56b7cfb2c89722f3e7ec67a6bc61d784de5bd41fcd234c4ca7c220bb09a1"
+    },
+    {
+      "path": "sdk/ontology/actions/publishVersionSnapshot.ts",
+      "sha256": "8b07d88d600f8bd712e0a7405a5847ee1d9ad05a4575996524220ef3a3813a59"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCpcSection.ts",
+      "sha256": "7100bc32c4ff2f82ae5898f13c380ac9820c195dbdac949ebdf59946e52eebe7"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "b4c6225e552d37bef9143625ae04291e42478914c0de49dc7a5b0e2582e17a54"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "68749b8fd2bcc91d8d8b4a195218f05b39807a563bcf63b2ef18fa6e8c5feeb9"
+    },
+    {
+      "path": "sdk/ontology/objects/CpcDivision.ts",
+      "sha256": "657e167338f8ad37708caca4cadd1589999d98ee0e017eb338648a35dfd21f65"
+    },
+    {
+      "path": "sdk/ontology/objects/CpcGroup.ts",
+      "sha256": "5ed50cb3c696a3e08f23310d0fa3a3c539e3bcc0cbe510388482ac59da0f8afe"
+    },
+    {
+      "path": "sdk/ontology/objects/CpcSection.ts",
+      "sha256": "a9b98ac8a7413bf128968285f07636a2197525fa70f3ee6c83337d2cfd70b676"
+    },
+    {
+      "path": "sdk/ontology/objects/CpcSubclass.ts",
+      "sha256": "e90143b1cc8a1fd804717351bfae3c522d838a2b929b6d64fd388c09ca2cfbf6"
+    },
+    {
+      "path": "sdk/ontology/objects/CpcVersionSnapshot.ts",
+      "sha256": "4ca2e02d22464ead0aa88659df0e54fdf03627bbc27d9a3b25f1b615aa98b075"
+    },
+    {
+      "path": "sdk/ontology/objects/IscicConcordanceEntry.ts",
+      "sha256": "fbd948cdd9d04520b3c8b4e267cac8bf34d31c550cc850f712ae854c7f1f2d0b"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
