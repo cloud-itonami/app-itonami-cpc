@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CpcSection } from './CpcSection.js';
+import type { CpcDivision } from './CpcDivision.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,32 @@ import type {
 
 export namespace CpcVersionSnapshot {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isPublished'
-    | 'snapshotDate'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'snapshotTimestamp'
+    | 'snapshotVersion'
     | 'totalEntries'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'versionLabel';
+    | 'validationDigest';
 
   export interface Links {
-    readonly coveredSections: CpcSection.ObjectSet;
+    readonly coveredDivisions: CpcDivision.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,9 +82,27 @@ export namespace CpcVersionSnapshot {
     /**
      *   property status: active
      *
-     *   display name: 'SnapshotDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly snapshotDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SnapshotTimestamp'
+     */
+    readonly snapshotTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SnapshotVersion'
+     */
+    readonly snapshotVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,12 +121,6 @@ export namespace CpcVersionSnapshot {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VersionLabel'
-     */
-    readonly versionLabel: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +151,7 @@ export interface CpcVersionSnapshot extends $ObjectTypeDefinition {
     strictProps: CpcVersionSnapshot.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CpcVersionSnapshot';
-    description: 'Immutable snapshot of the CPC classification at a specific point in time, used for version tracking and audit trails.';
+    description: 'Immutable point-in-time snapshot of the CPC classification tree, used for version governance and audit trails.';
     displayName: 'CPC Version Snapshot';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface CpcVersionSnapshot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredSections: $ObjectMetadata.Link<CpcSection, true>;
+      coveredDivisions: $ObjectMetadata.Link<CpcDivision, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,9 +217,27 @@ export interface CpcVersionSnapshot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SnapshotDate'
+       *   display name: 'OntologyVerificationState'
        */
-      snapshotDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SnapshotTimestamp'
+       */
+      snapshotTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SnapshotVersion'
+       */
+      snapshotVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,12 +256,6 @@ export interface CpcVersionSnapshot extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VersionLabel'
-       */
-      versionLabel: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.CpcVersionSnapshot';
     status: 'ACTIVE';

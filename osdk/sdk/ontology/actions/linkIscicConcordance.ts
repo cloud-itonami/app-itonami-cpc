@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace linkIscicConcordance {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    concordanceType: {
+      displayName: 'ConcordanceType';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     confidenceScore: {
       displayName: 'ConfidenceScore';
       multiplicity: false;
@@ -59,16 +71,22 @@ export namespace linkIscicConcordance {
       nullable: false;
       type: 'string';
     };
-    lastUpdated: {
-      displayName: 'LastUpdated';
+    lastModifiedAt: {
+      displayName: 'LastModifiedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    mappingType: {
-      displayName: 'MappingType';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,9 +104,13 @@ export namespace linkIscicConcordance {
   };
 
   /**
-   * Establish a mapping between a CPC subclass and its corresponding ISIC Rev.5 industrial classification code.
+   * Creates or updates a concordance mapping between an ISIC Rev.5 code and a CPC Subclass.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly concordanceType: ActionParam.PrimitiveType<'string'>;
+
     readonly confidenceScore?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly cpcCode: ActionParam.PrimitiveType<'string'>;
@@ -105,9 +127,11 @@ export namespace linkIscicConcordance {
 
     readonly isicCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastModifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly mappingType: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace linkIscicConcordance {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Establish a mapping between a CPC subclass and its corresponding ISIC Rev.5 industrial classification code.
+     * Creates or updates a concordance mapping between an ISIC Rev.5 code and a CPC Subclass.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: linkIscicConcordance.Params,
@@ -132,12 +156,14 @@ export namespace linkIscicConcordance {
 }
 
 /**
- * Establish a mapping between a CPC subclass and its corresponding ISIC Rev.5 industrial classification code.
+ * Creates or updates a concordance mapping between an ISIC Rev.5 code and a CPC Subclass.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} concordanceType
  * @param {ActionParam.PrimitiveType<"double">} [confidenceScore]
  * @param {ActionParam.PrimitiveType<"string">} cpcCode
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
@@ -146,15 +172,16 @@ export namespace linkIscicConcordance {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} isicCode
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
- * @param {ActionParam.PrimitiveType<"string">} mappingType
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastModifiedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface linkIscicConcordance extends ActionDefinition<linkIscicConcordance.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'linkIscicConcordance';
-    description: 'Establish a mapping between a CPC subclass and its corresponding ISIC Rev.5 industrial classification code.';
+    description: 'Creates or updates a concordance mapping between an ISIC Rev.5 code and a CPC Subclass.';
     displayName: 'Link ISIC Concordance';
     modifiedEntities: {
       IscicConcordanceEntry: {

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CpcGroup } from './CpcGroup.js';
+import type { CpcSection } from './CpcSection.js';
 import type { IscicConcordanceEntry } from './IscicConcordanceEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,25 +18,34 @@ import type {
 
 export namespace CpcSubclass {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEffective'
-    | 'lastUpdated'
+    | 'isDeprecated'
+    | 'lastModifiedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'subclassCode'
-    | 'subclassNameEn'
-    | 'subclassNameJa'
+    | 'subclassLabelEn'
+    | 'subclassLabelJa'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly concordanceEntries: IscicConcordanceEntry.ObjectSet;
-    readonly parentGroup: $SingleLinkAccessor<CpcGroup>;
+    readonly parentSection: $SingleLinkAccessor<CpcSection>;
+    readonly sourceEntry: $SingleLinkAccessor<IscicConcordanceEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,15 +79,27 @@ export namespace CpcSubclass {
     /**
      *   property status: active
      *
-     *   display name: 'IsEffective'
+     *   display name: 'IsDeprecated'
      */
-    readonly isEffective: $PropType['boolean'] | undefined;
+    readonly isDeprecated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'LastModifiedAt'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +109,15 @@ export namespace CpcSubclass {
     /**
      *   property status: active
      *
-     *   display name: 'SubclassNameEn'
+     *   display name: 'SubclassLabelEn'
      */
-    readonly subclassNameEn: $PropType['string'] | undefined;
+    readonly subclassLabelEn: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubclassNameJa'
+     *   display name: 'SubclassLabelJa'
      */
-    readonly subclassNameJa: $PropType['string'] | undefined;
+    readonly subclassLabelJa: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface CpcSubclass extends $ObjectTypeDefinition {
     strictProps: CpcSubclass.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CpcSubclass';
-    description: 'Fourth-level subclass providing detailed product specification within a CPC group.';
+    description: 'Leaf-level subclass within a CPC Section, representing the most granular product classification unit.';
     displayName: 'CPC Subclass';
     icon: {
       type: 'blueprint';
@@ -148,19 +169,25 @@ export interface CpcSubclass extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      concordanceEntries: $ObjectMetadata.Link<IscicConcordanceEntry, true>;
-      parentGroup: $ObjectMetadata.Link<CpcGroup, false>;
+      parentSection: $ObjectMetadata.Link<CpcSection, false>;
+      sourceEntry: $ObjectMetadata.Link<IscicConcordanceEntry, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,15 +221,27 @@ export interface CpcSubclass extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEffective'
+       *   display name: 'IsDeprecated'
        */
-      isEffective: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDeprecated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'LastModifiedAt'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +251,15 @@ export interface CpcSubclass extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SubclassNameEn'
+       *   display name: 'SubclassLabelEn'
        */
-      subclassNameEn: $PropertyDef<'string', 'nullable', 'single'>;
+      subclassLabelEn: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubclassNameJa'
+       *   display name: 'SubclassLabelJa'
        */
-      subclassNameJa: $PropertyDef<'string', 'nullable', 'single'>;
+      subclassLabelJa: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

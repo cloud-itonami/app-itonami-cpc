@@ -2,7 +2,7 @@
   "actionTypes": {
     "deprecate-cpc-subclass": {
       "apiName": "deprecate-cpc-subclass",
-      "description": "Mark a CPC subclass as no longer effective while preserving its historical record for concordance continuity.",
+      "description": "Marks a Subclass as deprecated, propagating the deprecation flag to linked ISIC concordance entries.",
       "displayName": "Deprecate CPC Subclass",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -100,21 +109,39 @@
             }
           }
         },
-        "isEffective": {
+        "isDeprecated": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsEffective",
+          "displayName": "IsDeprecated",
           "required": false,
           "typeClasses": []
         },
-        "lastUpdated": {
+        "lastModifiedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastUpdated",
+          "displayName": "LastModifiedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -127,21 +154,21 @@
           "required": true,
           "typeClasses": []
         },
-        "subclassNameEn": {
+        "subclassLabelEn": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SubclassNameEn",
+          "displayName": "SubclassLabelEn",
           "required": true,
           "typeClasses": []
         },
-        "subclassNameJa": {
+        "subclassLabelJa": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SubclassNameJa",
+          "displayName": "SubclassLabelJa",
           "required": true,
           "typeClasses": []
         },
@@ -169,7 +196,7 @@
     },
     "link-iscic-concordance": {
       "apiName": "link-iscic-concordance",
-      "description": "Establish a mapping between a CPC subclass and its corresponding ISIC Rev.5 industrial classification code.",
+      "description": "Creates or updates a concordance mapping between an ISIC Rev.5 code and a CPC Subclass.",
       "displayName": "Link ISIC Concordance",
       "operations": [
         {
@@ -178,6 +205,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "concordanceType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConcordanceType",
+          "required": true,
+          "typeClasses": []
+        },
         "confidenceScore": {
           "dataType": {
             "type": "double"
@@ -294,22 +339,31 @@
           "required": true,
           "typeClasses": []
         },
-        "lastUpdated": {
+        "lastModifiedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastUpdated",
+          "displayName": "LastModifiedAt",
           "required": false,
           "typeClasses": []
         },
-        "mappingType": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MappingType",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +390,7 @@
     },
     "promote-cpc-division": {
       "apiName": "promote-cpc-division",
-      "description": "Create or update a CPC division under its parent section, enforcing code hierarchy validation.",
+      "description": "Promotes a draft Division to active status, triggering validation of all child Sections and Subclasses.",
       "displayName": "Promote CPC Division",
       "operations": [
         {
@@ -345,6 +399,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -363,21 +426,21 @@
           "required": true,
           "typeClasses": []
         },
-        "divisionNameEn": {
+        "divisionLabelEn": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DivisionNameEn",
+          "displayName": "DivisionLabelEn",
           "required": true,
           "typeClasses": []
         },
-        "divisionNameJa": {
+        "divisionLabelJa": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DivisionNameJa",
+          "displayName": "DivisionLabelJa",
           "required": true,
           "typeClasses": []
         },
@@ -461,21 +524,39 @@
             }
           }
         },
-        "isEffective": {
+        "isDeprecated": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsEffective",
+          "displayName": "IsDeprecated",
           "required": false,
           "typeClasses": []
         },
-        "lastUpdated": {
+        "lastModifiedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastUpdated",
+          "displayName": "LastModifiedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -503,7 +584,7 @@
     },
     "publish-version-snapshot": {
       "apiName": "publish-version-snapshot",
-      "description": "Freeze the current state of the CPC classification tree into an immutable, publishable snapshot.",
+      "description": "Publishes an immutable version snapshot of the CPC classification tree for downstream consumption.",
       "displayName": "Publish Version Snapshot",
       "operations": [
         {
@@ -512,6 +593,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -610,12 +700,39 @@
           "required": false,
           "typeClasses": []
         },
-        "snapshotDate": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "snapshotTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "SnapshotDate",
+          "displayName": "SnapshotTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "snapshotVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SnapshotVersion",
           "required": true,
           "typeClasses": []
         },
@@ -645,15 +762,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "versionLabel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VersionLabel",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.publish-version-snapshot",
@@ -661,7 +769,7 @@
     },
     "register-cpc-section": {
       "apiName": "register-cpc-section",
-      "description": "Create a new CPC section entry with validated section code and bilingual names.",
+      "description": "Registers a new CPC Section under a parent Division, validating code format and uniqueness constraints.",
       "displayName": "Register CPC Section",
       "operations": [
         {
@@ -670,6 +778,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -759,21 +876,39 @@
             }
           }
         },
-        "isEffective": {
+        "isDeprecated": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsEffective",
+          "displayName": "IsDeprecated",
           "required": false,
           "typeClasses": []
         },
-        "lastUpdated": {
+        "lastModifiedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastUpdated",
+          "displayName": "LastModifiedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -786,21 +921,21 @@
           "required": true,
           "typeClasses": []
         },
-        "sectionNameEn": {
+        "sectionLabelEn": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SectionNameEn",
+          "displayName": "SectionLabelEn",
           "required": true,
           "typeClasses": []
         },
-        "sectionNameJa": {
+        "sectionLabelJa": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SectionNameJa",
+          "displayName": "SectionLabelJa",
           "required": true,
           "typeClasses": []
         },
@@ -829,117 +964,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-cpc under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CpcDivision": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -948,20 +1075,46 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentSection",
-          "cardinality": "ONE",
-          "displayName": "parentSection",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CpcSection.section-contains-division.CpcDivision",
+          "apiName": "childSections",
+          "cardinality": "MANY",
+          "displayName": "childSections",
+          "linkTypeRid": "ri.CpcDivision.division-contains-section.CpcSection",
           "objectTypeApiName": "CpcSection",
           "status": "ACTIVE"
         },
         {
-          "apiName": "groups",
+          "apiName": "childGroups",
           "cardinality": "MANY",
-          "displayName": "groups",
+          "displayName": "childGroups",
           "linkTypeRid": "ri.CpcDivision.division-contains-group.CpcGroup",
           "objectTypeApiName": "CpcGroup",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "sourceSnapshot",
+          "cardinality": "ONE",
+          "displayName": "sourceSnapshot",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CpcVersionSnapshot.snapshot-covers-division.CpcDivision",
+          "objectTypeApiName": "CpcVersionSnapshot",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.cpc-product-classification-to-repository-anchor.CpcDivision",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.cpc-product-classification-to-canonical-parent.CpcDivision",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -969,7 +1122,7 @@
         "aliases": [],
         "apiName": "CpcDivision",
         "datasources": [],
-        "description": "Second-level division within a CPC section, providing finer granularity of product classification.",
+        "description": "Top-level division of the UN Central Product Classification Ver.2.1, representing a broad product category (e.g., 1-99).",
         "displayName": "CPC Division",
         "icon": {
           "color": "#2D72D2",
@@ -979,6 +1132,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CpcDivision.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1003,24 +1168,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "divisionNameEn": {
+          "divisionLabelEn": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DivisionNameEn",
-            "rid": "ri.CpcDivision.divisionNameEn",
+            "displayName": "DivisionLabelEn",
+            "rid": "ri.CpcDivision.divisionLabelEn",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "divisionNameJa": {
+          "divisionLabelJa": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DivisionNameJa",
-            "rid": "ri.CpcDivision.divisionNameJa",
+            "displayName": "DivisionLabelJa",
+            "rid": "ri.CpcDivision.divisionLabelJa",
             "status": {
               "type": "active"
             },
@@ -1075,24 +1240,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEffective": {
+          "isDeprecated": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsEffective",
-            "rid": "ri.CpcDivision.isEffective",
+            "displayName": "IsDeprecated",
+            "rid": "ri.CpcDivision.isDeprecated",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "lastModifiedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.CpcDivision.lastUpdated",
+            "displayName": "LastModifiedAt",
+            "rid": "ri.CpcDivision.lastModifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CpcDivision.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CpcDivision.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1133,7 +1322,7 @@
     "CpcGroup": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1149,21 +1338,13 @@
           "linkTypeRid": "ri.CpcDivision.division-contains-group.CpcGroup",
           "objectTypeApiName": "CpcDivision",
           "status": "ACTIVE"
-        },
-        {
-          "apiName": "subclasses",
-          "cardinality": "MANY",
-          "displayName": "subclasses",
-          "linkTypeRid": "ri.CpcGroup.group-contains-subclass.CpcSubclass",
-          "objectTypeApiName": "CpcSubclass",
-          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "CpcGroup",
         "datasources": [],
-        "description": "Third-level group within a CPC division, offering further product category breakdown.",
+        "description": "Intermediate grouping level between Division and Section, used for organizational aggregation in CPC Ver.2.1.",
         "displayName": "CPC Group",
         "icon": {
           "color": "#2D72D2",
@@ -1173,6 +1354,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CpcGroup.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1245,48 +1438,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "groupNameEn": {
+          "groupLabelEn": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GroupNameEn",
-            "rid": "ri.CpcGroup.groupNameEn",
+            "displayName": "GroupLabelEn",
+            "rid": "ri.CpcGroup.groupLabelEn",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "groupNameJa": {
+          "groupLabelJa": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GroupNameJa",
-            "rid": "ri.CpcGroup.groupNameJa",
+            "displayName": "GroupLabelJa",
+            "rid": "ri.CpcGroup.groupLabelJa",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEffective": {
+          "isDeprecated": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsEffective",
-            "rid": "ri.CpcGroup.isEffective",
+            "displayName": "IsDeprecated",
+            "rid": "ri.CpcGroup.isDeprecated",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "lastModifiedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.CpcGroup.lastUpdated",
+            "displayName": "LastModifiedAt",
+            "rid": "ri.CpcGroup.lastModifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CpcGroup.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CpcGroup.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1327,7 +1544,7 @@
     "CpcSection": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1336,20 +1553,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "divisions",
-          "cardinality": "MANY",
-          "displayName": "divisions",
-          "linkTypeRid": "ri.CpcSection.section-contains-division.CpcDivision",
+          "apiName": "parentDivision",
+          "cardinality": "ONE",
+          "displayName": "parentDivision",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CpcDivision.division-contains-section.CpcSection",
           "objectTypeApiName": "CpcDivision",
           "status": "ACTIVE"
         },
         {
-          "apiName": "snapshotRecord",
-          "cardinality": "ONE",
-          "displayName": "snapshotRecord",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CpcVersionSnapshot.snapshot-covers-section.CpcSection",
-          "objectTypeApiName": "CpcVersionSnapshot",
+          "apiName": "childSubclasses",
+          "cardinality": "MANY",
+          "displayName": "childSubclasses",
+          "linkTypeRid": "ri.CpcSection.section-contains-subclass.CpcSubclass",
+          "objectTypeApiName": "CpcSubclass",
           "status": "ACTIVE"
         }
       ],
@@ -1357,7 +1574,7 @@
         "aliases": [],
         "apiName": "CpcSection",
         "datasources": [],
-        "description": "Top-level section of the UN CPC Ver.2.1 classification, representing broad product domains such as food, textiles, or machinery.",
+        "description": "Mid-level section within a CPC Division, providing finer granularity to product classification.",
         "displayName": "CPC Section",
         "icon": {
           "color": "#2D72D2",
@@ -1367,6 +1584,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CpcSection.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1427,24 +1656,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEffective": {
+          "isDeprecated": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsEffective",
-            "rid": "ri.CpcSection.isEffective",
+            "displayName": "IsDeprecated",
+            "rid": "ri.CpcSection.isDeprecated",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "lastModifiedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.CpcSection.lastUpdated",
+            "displayName": "LastModifiedAt",
+            "rid": "ri.CpcSection.lastModifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CpcSection.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CpcSection.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1463,24 +1716,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sectionNameEn": {
+          "sectionLabelEn": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SectionNameEn",
-            "rid": "ri.CpcSection.sectionNameEn",
+            "displayName": "SectionLabelEn",
+            "rid": "ri.CpcSection.sectionLabelEn",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sectionNameJa": {
+          "sectionLabelJa": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SectionNameJa",
-            "rid": "ri.CpcSection.sectionNameJa",
+            "displayName": "SectionLabelJa",
+            "rid": "ri.CpcSection.sectionLabelJa",
             "status": {
               "type": "active"
             },
@@ -1521,7 +1774,7 @@
     "CpcSubclass": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1530,19 +1783,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentGroup",
+          "apiName": "parentSection",
           "cardinality": "ONE",
-          "displayName": "parentGroup",
+          "displayName": "parentSection",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CpcGroup.group-contains-subclass.CpcSubclass",
-          "objectTypeApiName": "CpcGroup",
+          "linkTypeRid": "ri.CpcSection.section-contains-subclass.CpcSubclass",
+          "objectTypeApiName": "CpcSection",
           "status": "ACTIVE"
         },
         {
-          "apiName": "concordanceEntries",
-          "cardinality": "MANY",
-          "displayName": "concordanceEntries",
-          "linkTypeRid": "ri.CpcSubclass.subclass-mapped-to-iscic.IscicConcordanceEntry",
+          "apiName": "sourceEntry",
+          "cardinality": "ONE",
+          "displayName": "sourceEntry",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.IscicConcordanceEntry.concordance-maps-to-subclass.CpcSubclass",
           "objectTypeApiName": "IscicConcordanceEntry",
           "status": "ACTIVE"
         }
@@ -1551,7 +1805,7 @@
         "aliases": [],
         "apiName": "CpcSubclass",
         "datasources": [],
-        "description": "Fourth-level subclass providing detailed product specification within a CPC group.",
+        "description": "Leaf-level subclass within a CPC Section, representing the most granular product classification unit.",
         "displayName": "CPC Subclass",
         "icon": {
           "color": "#2D72D2",
@@ -1561,6 +1815,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CpcSubclass.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1621,24 +1887,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEffective": {
+          "isDeprecated": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsEffective",
-            "rid": "ri.CpcSubclass.isEffective",
+            "displayName": "IsDeprecated",
+            "rid": "ri.CpcSubclass.isDeprecated",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "lastModifiedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.CpcSubclass.lastUpdated",
+            "displayName": "LastModifiedAt",
+            "rid": "ri.CpcSubclass.lastModifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CpcSubclass.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CpcSubclass.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1657,24 +1947,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "subclassNameEn": {
+          "subclassLabelEn": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SubclassNameEn",
-            "rid": "ri.CpcSubclass.subclassNameEn",
+            "displayName": "SubclassLabelEn",
+            "rid": "ri.CpcSubclass.subclassLabelEn",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "subclassNameJa": {
+          "subclassLabelJa": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SubclassNameJa",
-            "rid": "ri.CpcSubclass.subclassNameJa",
+            "displayName": "SubclassLabelJa",
+            "rid": "ri.CpcSubclass.subclassLabelJa",
             "status": {
               "type": "active"
             },
@@ -1715,7 +2005,7 @@
     "CpcVersionSnapshot": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1724,11 +2014,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "coveredSections",
+          "apiName": "coveredDivisions",
           "cardinality": "MANY",
-          "displayName": "coveredSections",
-          "linkTypeRid": "ri.CpcVersionSnapshot.snapshot-covers-section.CpcSection",
-          "objectTypeApiName": "CpcSection",
+          "displayName": "coveredDivisions",
+          "linkTypeRid": "ri.CpcVersionSnapshot.snapshot-covers-division.CpcDivision",
+          "objectTypeApiName": "CpcDivision",
           "status": "ACTIVE"
         }
       ],
@@ -1736,7 +2026,7 @@
         "aliases": [],
         "apiName": "CpcVersionSnapshot",
         "datasources": [],
-        "description": "Immutable snapshot of the CPC classification at a specific point in time, used for version tracking and audit trails.",
+        "description": "Immutable point-in-time snapshot of the CPC classification tree, used for version governance and audit trails.",
         "displayName": "CPC Version Snapshot",
         "icon": {
           "color": "#2D72D2",
@@ -1746,6 +2036,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CpcVersionSnapshot.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1818,12 +2120,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "snapshotDate": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CpcVersionSnapshot.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CpcVersionSnapshot.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "snapshotTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "SnapshotDate",
-            "rid": "ri.CpcVersionSnapshot.snapshotDate",
+            "displayName": "SnapshotTimestamp",
+            "rid": "ri.CpcVersionSnapshot.snapshotTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "snapshotVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SnapshotVersion",
+            "rid": "ri.CpcVersionSnapshot.snapshotVersion",
             "status": {
               "type": "active"
             },
@@ -1865,18 +2203,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "versionLabel": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "VersionLabel",
-            "rid": "ri.CpcVersionSnapshot.versionLabel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.CpcVersionSnapshot",
@@ -1888,7 +2214,7 @@
     "IscicConcordanceEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1897,11 +2223,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "mappedSubclass",
-          "cardinality": "ONE",
-          "displayName": "mappedSubclass",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CpcSubclass.subclass-mapped-to-iscic.IscicConcordanceEntry",
+          "apiName": "mappedSubclasses",
+          "cardinality": "MANY",
+          "displayName": "mappedSubclasses",
+          "linkTypeRid": "ri.IscicConcordanceEntry.concordance-maps-to-subclass.CpcSubclass",
           "objectTypeApiName": "CpcSubclass",
           "status": "ACTIVE"
         }
@@ -1910,8 +2235,8 @@
         "aliases": [],
         "apiName": "IscicConcordanceEntry",
         "datasources": [],
-        "description": "Mapping record linking a CPC classification level to corresponding ISIC Rev.5 industrial classification codes.",
-        "displayName": "ISIC Concordance Entry",
+        "description": "Mapping record linking an ISIC Rev.5 industry classification code to one or more CPC product classification codes.",
+        "displayName": "ISIC-CPC Concordance Entry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1920,6 +2245,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IscicConcordanceEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "concordanceType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConcordanceType",
+            "rid": "ri.IscicConcordanceEntry.concordanceType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "confidenceScore": {
             "dataType": {
               "type": "double"
@@ -2016,24 +2365,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "lastModifiedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.IscicConcordanceEntry.lastUpdated",
+            "displayName": "LastModifiedAt",
+            "rid": "ri.IscicConcordanceEntry.lastModifiedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "mappingType": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MappingType",
-            "rid": "ri.IscicConcordanceEntry.mappingType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IscicConcordanceEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IscicConcordanceEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2070,54 +2431,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "cpcProductClassificationGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "cpcProductClassificationGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.cpc-product-classification-to-repository-anchor.CpcDivision",
+          "objectTypeApiName": "CpcDivision",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "cpcProductClassificationDomainItems",
+          "cardinality": "MANY",
+          "displayName": "cpcProductClassificationDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.cpc-product-classification-to-canonical-parent.CpcDivision",
+          "objectTypeApiName": "CpcDivision",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCpc",
-    "description": "Ontology for managing UN Central Product Classification Ver.2.1 product categories, sections, divisions, groups, and their concordance mappings to ISIC industrial classifications.",
-    "displayName": "UN CPC Product Classification Ontology",
+    "description": "Ontology for managing the UN Central Product Classification (CPC Ver.2.1) hierarchy, ISIC concordance mappings, and version governance for product classification artifacts.",
+    "displayName": "UN CPC Ver.2.1 Product Classification",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cpc-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
