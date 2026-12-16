@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace promoteCpcDivision {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,14 +29,14 @@ export namespace promoteCpcDivision {
       nullable: false;
       type: 'string';
     };
-    divisionNameEn: {
-      displayName: 'DivisionNameEn';
+    divisionLabelEn: {
+      displayName: 'DivisionLabelEn';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    divisionNameJa: {
-      displayName: 'DivisionNameJa';
+    divisionLabelJa: {
+      displayName: 'DivisionLabelJa';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,17 +65,29 @@ export namespace promoteCpcDivision {
       nullable: false;
       type: 'string';
     };
-    isEffective: {
-      displayName: 'IsEffective';
+    isDeprecated: {
+      displayName: 'IsDeprecated';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    lastUpdated: {
-      displayName: 'LastUpdated';
+    lastModifiedAt: {
+      displayName: 'LastModifiedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,16 +104,18 @@ export namespace promoteCpcDivision {
   };
 
   /**
-   * Create or update a CPC division under its parent section, enforcing code hierarchy validation.
+   * Promotes a draft Division to active status, triggering validation of all child Sections and Subclasses.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly divisionCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly divisionNameEn: ActionParam.PrimitiveType<'string'>;
+    readonly divisionLabelEn: ActionParam.PrimitiveType<'string'>;
 
-    readonly divisionNameJa: ActionParam.PrimitiveType<'string'>;
+    readonly divisionLabelJa: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,9 +125,13 @@ export namespace promoteCpcDivision {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEffective?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isDeprecated?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastModifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace promoteCpcDivision {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create or update a CPC division under its parent section, enforcing code hierarchy validation.
+     * Promotes a draft Division to active status, triggering validation of all child Sections and Subclasses.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: promoteCpcDivision.Params,
@@ -132,29 +156,32 @@ export namespace promoteCpcDivision {
 }
 
 /**
- * Create or update a CPC division under its parent section, enforcing code hierarchy validation.
+ * Promotes a draft Division to active status, triggering validation of all child Sections and Subclasses.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} divisionCode
- * @param {ActionParam.PrimitiveType<"string">} divisionNameEn
- * @param {ActionParam.PrimitiveType<"string">} divisionNameJa
+ * @param {ActionParam.PrimitiveType<"string">} divisionLabelEn
+ * @param {ActionParam.PrimitiveType<"string">} divisionLabelJa
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isEffective]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDeprecated]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastModifiedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface promoteCpcDivision extends ActionDefinition<promoteCpcDivision.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'promoteCpcDivision';
-    description: 'Create or update a CPC division under its parent section, enforcing code hierarchy validation.';
+    description: 'Promotes a draft Division to active status, triggering validation of all child Sections and Subclasses.';
     displayName: 'Promote CPC Division';
     modifiedEntities: {
       CpcDivision: {

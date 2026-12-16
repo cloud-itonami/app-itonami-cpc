@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CpcDivision } from './CpcDivision.js';
-import type { CpcSubclass } from './CpcSubclass.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +17,33 @@ import type {
 
 export namespace CpcGroup {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'groupCode'
-    | 'groupNameEn'
-    | 'groupNameJa'
-    | 'isEffective'
-    | 'lastUpdated'
+    | 'groupLabelEn'
+    | 'groupLabelJa'
+    | 'isDeprecated'
+    | 'lastModifiedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly parentDivision: $SingleLinkAccessor<CpcDivision>;
-    readonly subclasses: CpcSubclass.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +83,39 @@ export namespace CpcGroup {
     /**
      *   property status: active
      *
-     *   display name: 'GroupNameEn'
+     *   display name: 'GroupLabelEn'
      */
-    readonly groupNameEn: $PropType['string'] | undefined;
+    readonly groupLabelEn: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GroupNameJa'
+     *   display name: 'GroupLabelJa'
      */
-    readonly groupNameJa: $PropType['string'] | undefined;
+    readonly groupLabelJa: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsEffective'
+     *   display name: 'IsDeprecated'
      */
-    readonly isEffective: $PropType['boolean'] | undefined;
+    readonly isDeprecated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'LastModifiedAt'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +158,7 @@ export interface CpcGroup extends $ObjectTypeDefinition {
     strictProps: CpcGroup.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CpcGroup';
-    description: 'Third-level group within a CPC division, offering further product category breakdown.';
+    description: 'Intermediate grouping level between Division and Section, used for organizational aggregation in CPC Ver.2.1.';
     displayName: 'CPC Group';
     icon: {
       type: 'blueprint';
@@ -148,19 +167,24 @@ export interface CpcGroup extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       parentDivision: $ObjectMetadata.Link<CpcDivision, false>;
-      subclasses: $ObjectMetadata.Link<CpcSubclass, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +224,39 @@ export interface CpcGroup extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GroupNameEn'
+       *   display name: 'GroupLabelEn'
        */
-      groupNameEn: $PropertyDef<'string', 'nullable', 'single'>;
+      groupLabelEn: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GroupNameJa'
+       *   display name: 'GroupLabelJa'
        */
-      groupNameJa: $PropertyDef<'string', 'nullable', 'single'>;
+      groupLabelJa: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsEffective'
+       *   display name: 'IsDeprecated'
        */
-      isEffective: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDeprecated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'LastModifiedAt'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

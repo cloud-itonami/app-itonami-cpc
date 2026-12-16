@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-cpc
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.cpcproductclassification.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-cpc")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 11356)
+    (:md/sha256 "cc1cbe6c6dc8d801ca04da426a2132a071c6a0500b8b3c8ac1b6914b32cbbe52"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 10262)
+    (:md/sha256 "68f15c306174837bd62894b052bcca89d0d9a9d51f6a88879e5de1dd26ce10b1"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 8458)
+    (:md/sha256 "e71de59464aea7f6b81f4051e056d817cfe6933f31f7caaab6f850208a9160e4"))
+
+)

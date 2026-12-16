@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CpcDivision } from './CpcDivision.js';
-import type { CpcVersionSnapshot } from './CpcVersionSnapshot.js';
+import type { CpcSubclass } from './CpcSubclass.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +18,34 @@ import type {
 
 export namespace CpcSection {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEffective'
-    | 'lastUpdated'
+    | 'isDeprecated'
+    | 'lastModifiedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sectionCode'
-    | 'sectionNameEn'
-    | 'sectionNameJa'
+    | 'sectionLabelEn'
+    | 'sectionLabelJa'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly divisions: CpcDivision.ObjectSet;
-    readonly snapshotRecord: $SingleLinkAccessor<CpcVersionSnapshot>;
+    readonly childSubclasses: CpcSubclass.ObjectSet;
+    readonly parentDivision: $SingleLinkAccessor<CpcDivision>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,15 +79,27 @@ export namespace CpcSection {
     /**
      *   property status: active
      *
-     *   display name: 'IsEffective'
+     *   display name: 'IsDeprecated'
      */
-    readonly isEffective: $PropType['boolean'] | undefined;
+    readonly isDeprecated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'LastModifiedAt'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +109,15 @@ export namespace CpcSection {
     /**
      *   property status: active
      *
-     *   display name: 'SectionNameEn'
+     *   display name: 'SectionLabelEn'
      */
-    readonly sectionNameEn: $PropType['string'] | undefined;
+    readonly sectionLabelEn: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SectionNameJa'
+     *   display name: 'SectionLabelJa'
      */
-    readonly sectionNameJa: $PropType['string'] | undefined;
+    readonly sectionLabelJa: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface CpcSection extends $ObjectTypeDefinition {
     strictProps: CpcSection.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CpcSection';
-    description: 'Top-level section of the UN CPC Ver.2.1 classification, representing broad product domains such as food, textiles, or machinery.';
+    description: 'Mid-level section within a CPC Division, providing finer granularity to product classification.';
     displayName: 'CPC Section';
     icon: {
       type: 'blueprint';
@@ -148,19 +169,25 @@ export interface CpcSection extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      divisions: $ObjectMetadata.Link<CpcDivision, true>;
-      snapshotRecord: $ObjectMetadata.Link<CpcVersionSnapshot, false>;
+      childSubclasses: $ObjectMetadata.Link<CpcSubclass, true>;
+      parentDivision: $ObjectMetadata.Link<CpcDivision, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,15 +221,27 @@ export interface CpcSection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEffective'
+       *   display name: 'IsDeprecated'
        */
-      isEffective: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDeprecated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'LastModifiedAt'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +251,15 @@ export interface CpcSection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SectionNameEn'
+       *   display name: 'SectionLabelEn'
        */
-      sectionNameEn: $PropertyDef<'string', 'nullable', 'single'>;
+      sectionLabelEn: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SectionNameJa'
+       *   display name: 'SectionLabelJa'
        */
-      sectionNameJa: $PropertyDef<'string', 'nullable', 'single'>;
+      sectionLabelJa: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

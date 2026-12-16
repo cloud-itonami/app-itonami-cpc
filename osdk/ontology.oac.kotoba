@@ -6,61 +6,74 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-cpc")
   (:iri-base "https://itonami.cloud/ns/cpc-product-classification#")
-
-  (class :cpc-product-classification/CpcSection
-    (:extends [:kotoba/Resource])
-    (:implements [:cpc-product-classification/DomainGovernedArtifact])
-    (:primary-key :cpc-product-classification/entityId)
-    (:required [:cpc-product-classification/entityId :cpc-product-classification/sectionCode :cpc-product-classification/sectionNameJa :cpc-product-classification/sectionNameEn :cpc-product-classification/isEffective :cpc-product-classification/lastUpdated])
-    (:invariant "For every CpcDivision, CpcGroup, and CpcSubclass, there must exist exactly one valid parent link with a strictly shorter code prefix length.")
-    (:meaning "Enforces that every CPC classification level (section, division, group, subclass) maintains a valid parent-child code hierarchy with no orph"))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :cpc-product-classification/CpcDivision
     (:extends [:kotoba/Resource])
-    (:implements [:cpc-product-classification/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :cpc-product-classification/entityId)
-    (:required [:cpc-product-classification/entityId :cpc-product-classification/divisionCode :cpc-product-classification/divisionNameJa :cpc-product-classification/divisionNameEn :cpc-product-classification/isEffective :cpc-product-classification/lastUpdated])
-    (:invariant "For every CpcSubclass where isEffective is true, there must exist at least one IsicConcordanceEntry with mappingType of 'exact' or 'partial'")
-    (:meaning "Guarantees that all effective CPC subclasses have at least one ISIC concordance mapping, preventing unclassified product categories."))
+    (:required [:cpc-product-classification/entityId :cpc-product-classification/divisionCode :cpc-product-classification/divisionLabelEn :cpc-product-classification/divisionLabelJa :cpc-product-classification/isDeprecated :cpc-product-classification/lastModifiedAt])
+    (:invariant "Every CpcSubclass must be reachable from exactly one CpcDivision through a chain of CpcSection and CpcGroup nodes; no orphaned subclasses ma")
+    (:meaning "Structural integrity constraint"))
 
-  (class :cpc-product-classification/CpcGroup
+  (class :cpc-product-classification/CpcSection
     (:extends [:kotoba/Resource])
-    (:implements [:cpc-product-classification/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :cpc-product-classification/entityId)
-    (:required [:cpc-product-classification/entityId :cpc-product-classification/groupCode :cpc-product-classification/groupNameJa :cpc-product-classification/groupNameEn :cpc-product-classification/isEffective :cpc-product-classification/lastUpdated])
-    (:invariant "Once a CpcVersionSnapshot has isPublished set to true, no property mutation is permitted on that record.")
-    (:meaning "Ensures that published version snapshots cannot be modified after publication, maintaining audit trail integrity."))
+    (:required [:cpc-product-classification/entityId :cpc-product-classification/sectionCode :cpc-product-classification/sectionLabelEn :cpc-product-classification/sectionLabelJa :cpc-product-classification/isDeprecated :cpc-product-classification/lastModifiedAt])
+    (:invariant "For any given ISIC code, at most one concordance entry of type 'exact' may exist per CPC Subclass, preventing ambiguous industry-to-product")
+    (:meaning "Mapping uniqueness constraint"))
 
   (class :cpc-product-classification/CpcSubclass
     (:extends [:kotoba/Resource])
-    (:implements [:cpc-product-classification/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :cpc-product-classification/entityId)
-    (:required [:cpc-product-classification/entityId :cpc-product-classification/subclassCode :cpc-product-classification/subclassNameJa :cpc-product-classification/subclassNameEn :cpc-product-classification/isEffective :cpc-product-classification/lastUpdated])
-    (:invariant "For every CpcSection, CpcDivision, CpcGroup, and CpcSubclass, both sectionNameJa/En, divisionNameJa/En, groupJa/En, and subclassJa/En fields")
-    (:meaning "Validates that every classification node has both Japanese and English names populated, supporting the dual-language requirement of the UN s"))
+    (:required [:cpc-product-classification/entityId :cpc-product-classification/subclassCode :cpc-product-classification/subclassLabelEn :cpc-product-classification/subclassLabelJa :cpc-product-classification/isDeprecated :cpc-product-classification/lastModifiedAt])
+    (:invariant "Once a CpcVersionSnapshot is marked isPublished=true, no linked CpcDivision, CpcSection, or CpcSubclass may be modified without creating a n")
+    (:meaning "Version governance constraint"))
 
-  (class :cpc-product-classification/IscicConcordanceEntry
+  (class :cpc-product-classification/CpcGroup
     (:extends [:kotoba/Resource])
-    (:implements [:cpc-product-classification/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :cpc-product-classification/entityId)
-    (:required [:cpc-product-classification/entityId :cpc-product-classification/cpcCode :cpc-product-classification/isicCode :cpc-product-classification/mappingType :cpc-product-classification/confidenceScore :cpc-product-classification/lastUpdated])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "Mapping record linking a CPC classification level to corresponding ISIC Rev.5 industrial classification codes."))
+    (:required [:cpc-product-classification/entityId :cpc-product-classification/groupCode :cpc-product-classification/groupLabelEn :cpc-product-classification/groupLabelJa :cpc-product-classification/isDeprecated :cpc-product-classification/lastModifiedAt])
+    (:invariant "When a CpcSubclass is deprecated, all IsicConcordanceEntry records referencing it must be flagged for review within the same transaction.")
+    (:meaning "Lifecycle consistency constraint"))
 
   (class :cpc-product-classification/CpcVersionSnapshot
     (:extends [:kotoba/Resource])
-    (:implements [:cpc-product-classification/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :cpc-product-classification/entityId)
-    (:required [:cpc-product-classification/entityId :cpc-product-classification/versionLabel :cpc-product-classification/snapshotDate :cpc-product-classification/totalEntries :cpc-product-classification/isPublished])
+    (:required [:cpc-product-classification/entityId :cpc-product-classification/snapshotVersion :cpc-product-classification/snapshotTimestamp :cpc-product-classification/totalEntries :cpc-product-classification/isPublished])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "Immutable snapshot of the CPC classification at a specific point in time, used for version tracking and audit trails."))
+    (:meaning "Immutable point-in-time snapshot of the CPC classification tree, used for version governance and audit trails."))
 
-  (relation :cpc-product-classification/sectionContainsDivision
+  (class :cpc-product-classification/IscicConcordanceEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :cpc-product-classification/entityId)
+    (:required [:cpc-product-classification/entityId :cpc-product-classification/isicCode :cpc-product-classification/cpcCode :cpc-product-classification/concordanceType :cpc-product-classification/confidenceScore :cpc-product-classification/lastModifiedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Mapping record linking an ISIC Rev.5 industry classification code to one or more CPC product classification codes."))
+
+  (relation :cpc-product-classification/divisionContainsSection
+    (:from :cpc-product-classification/CpcDivision)
+    (:to :cpc-product-classification/CpcSection)
+    (:foreign-key :cpc-product-classification/entityId))
+
+  (relation :cpc-product-classification/sectionContainsSubclass
     (:from :cpc-product-classification/CpcSection)
-    (:to :cpc-product-classification/CpcDivision)
+    (:to :cpc-product-classification/CpcSubclass)
     (:foreign-key :cpc-product-classification/entityId))
 
   (relation :cpc-product-classification/divisionContainsGroup
@@ -68,49 +81,56 @@
     (:to :cpc-product-classification/CpcGroup)
     (:foreign-key :cpc-product-classification/entityId))
 
-  (relation :cpc-product-classification/groupContainsSubclass
-    (:from :cpc-product-classification/CpcGroup)
+  (relation :cpc-product-classification/concordanceMapsToSubclass
+    (:from :cpc-product-classification/IscicConcordanceEntry)
     (:to :cpc-product-classification/CpcSubclass)
     (:foreign-key :cpc-product-classification/entityId))
 
-  (relation :cpc-product-classification/subclassMappedToIscic
-    (:from :cpc-product-classification/CpcSubclass)
-    (:to :cpc-product-classification/IscicConcordanceEntry)
+  (relation :cpc-product-classification/snapshotCoversDivision
+    (:from :cpc-product-classification/CpcVersionSnapshot)
+    (:to :cpc-product-classification/CpcDivision)
     (:foreign-key :cpc-product-classification/entityId))
 
-  (relation :cpc-product-classification/snapshotCoversSection
-    (:from :cpc-product-classification/CpcVersionSnapshot)
-    (:to :cpc-product-classification/CpcSection)
-    (:foreign-key :cpc-product-classification/entityId))
+  (cross-relation :cpc-product-classification/cpcProductClassificationToRepositoryAnchor
+    (:from :cpc-product-classification/CpcDivision)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :cpc-product-classification/repositoryAnchorId))
+
+  (cross-relation :cpc-product-classification/cpcProductClassificationToCanonicalParent
+    (:from :cpc-product-classification/CpcDivision)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :cpc-product-classification/canonicalTargetId))
 
   (action :cpc-product-classification/register-cpc-section
     (:target :cpc-product-classification/CpcSection)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a new CPC section entry with validated section code and bilingual names."))
+    (:meaning "Registers a new CPC Section under a parent Division, validating code format and uniqueness constraints."))
 
   (action :cpc-product-classification/promote-cpc-division
     (:target :cpc-product-classification/CpcDivision)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create or update a CPC division under its parent section, enforcing code hierarchy validation."))
-
-  (action :cpc-product-classification/link-iscic-concordance
-    (:target :cpc-product-classification/IscicConcordanceEntry)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Establish a mapping between a CPC subclass and its corresponding ISIC Rev.5 industrial classification code."))
-
-  (action :cpc-product-classification/publish-version-snapshot
-    (:target :cpc-product-classification/CpcVersionSnapshot)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Freeze the current state of the CPC classification tree into an immutable, publishable snapshot."))
+    (:meaning "Promotes a draft Division to active status, triggering validation of all child Sections and Subclasses."))
 
   (action :cpc-product-classification/deprecate-cpc-subclass
     (:target :cpc-product-classification/CpcSubclass)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark a CPC subclass as no longer effective while preserving its historical record for concordance continuity."))
+    (:meaning "Marks a Subclass as deprecated, propagating the deprecation flag to linked ISIC concordance entries."))
+
+  (action :cpc-product-classification/publish-version-snapshot
+    (:target :cpc-product-classification/CpcVersionSnapshot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes an immutable version snapshot of the CPC classification tree for downstream consumption."))
+
+  (action :cpc-product-classification/link-iscic-concordance
+    (:target :cpc-product-classification/IscicConcordanceEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a concordance mapping between an ISIC Rev.5 code and a CPC Subclass."))
 
 )

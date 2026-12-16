@@ -3,6 +3,9 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CpcSection } from './CpcSection.js';
 import type { CpcGroup } from './CpcGroup.js';
+import type { CpcVersionSnapshot } from './CpcVersionSnapshot.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +21,37 @@ import type {
 
 export namespace CpcDivision {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'divisionCode'
-    | 'divisionNameEn'
-    | 'divisionNameJa'
+    | 'divisionLabelEn'
+    | 'divisionLabelJa'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEffective'
-    | 'lastUpdated'
+    | 'isDeprecated'
+    | 'lastModifiedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly groups: CpcGroup.ObjectSet;
-    readonly parentSection: $SingleLinkAccessor<CpcSection>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly childGroups: CpcGroup.ObjectSet;
+    readonly childSections: CpcSection.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly sourceSnapshot: $SingleLinkAccessor<CpcVersionSnapshot>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,15 +67,15 @@ export namespace CpcDivision {
     /**
      *   property status: active
      *
-     *   display name: 'DivisionNameEn'
+     *   display name: 'DivisionLabelEn'
      */
-    readonly divisionNameEn: $PropType['string'] | undefined;
+    readonly divisionLabelEn: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DivisionNameJa'
+     *   display name: 'DivisionLabelJa'
      */
-    readonly divisionNameJa: $PropType['string'] | undefined;
+    readonly divisionLabelJa: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +103,27 @@ export namespace CpcDivision {
     /**
      *   property status: active
      *
-     *   display name: 'IsEffective'
+     *   display name: 'IsDeprecated'
      */
-    readonly isEffective: $PropType['boolean'] | undefined;
+    readonly isDeprecated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'LastModifiedAt'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +166,7 @@ export interface CpcDivision extends $ObjectTypeDefinition {
     strictProps: CpcDivision.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CpcDivision';
-    description: 'Second-level division within a CPC section, providing finer granularity of product classification.';
+    description: 'Top-level division of the UN Central Product Classification Ver.2.1, representing a broad product category (e.g., 1-99).';
     displayName: 'CPC Division';
     icon: {
       type: 'blueprint';
@@ -148,19 +175,28 @@ export interface CpcDivision extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      groups: $ObjectMetadata.Link<CpcGroup, true>;
-      parentSection: $ObjectMetadata.Link<CpcSection, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      childGroups: $ObjectMetadata.Link<CpcGroup, true>;
+      childSections: $ObjectMetadata.Link<CpcSection, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      sourceSnapshot: $ObjectMetadata.Link<CpcVersionSnapshot, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,15 +212,15 @@ export interface CpcDivision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DivisionNameEn'
+       *   display name: 'DivisionLabelEn'
        */
-      divisionNameEn: $PropertyDef<'string', 'nullable', 'single'>;
+      divisionLabelEn: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DivisionNameJa'
+       *   display name: 'DivisionLabelJa'
        */
-      divisionNameJa: $PropertyDef<'string', 'nullable', 'single'>;
+      divisionLabelJa: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +248,27 @@ export interface CpcDivision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEffective'
+       *   display name: 'IsDeprecated'
        */
-      isEffective: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDeprecated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'LastModifiedAt'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
